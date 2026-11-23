@@ -14,7 +14,7 @@ A `DataStorage` implementation that reads and writes files over HTTP rather than
 |----------------------------------------------|--------------------------------|---------------------------------------------------------------------------|
 | `exists($path)`                              | GET `?return=null`             | Returns `true` if the server responds with 204                            |
 | `content($path)`                             | GET                            | Returns the raw response body, or `null` on 4xx                           |
-| `size($path)`                                | GET `?return=size`             | Returns the size string, or `null` on 4xx                                 |
+| `size($path)`                                | GET `?return=size`             | Returns the size in bytes, or `null` on 4xx                               |
 | `modificationTime($path)`                    | GET `?return=modificationTime` | Returns a `\DateTime` from a Unix timestamp, or `null`                    |
 | `store($path, $content, $modificationTime?)` | POST                           | Sends content + optional modification time as JSON; returns `true` on 201 |
 | `delete($path)`                              | DELETE                         | Returns `true` on 200, `false` on 4xx                                     |

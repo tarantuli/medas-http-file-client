@@ -59,14 +59,17 @@ readonly class Controller implements DataStorage
         }
     }
 
-    public function size(string $path, Client|null $client = null): string|null
+    public function size(string $path, Client|null $client = null): int|null
     {
         try {
-            return $this->requestController->execute($this->createRequest($client, $path, ['return' => 'size']))->body;
+            $size = $this->requestController->execute($this->createRequest($client, $path, ['return' => 'size']))->body;
         }
         catch (BadRequest) {
             return null;
         }
+
+        // The server sends the size as the body of the response
+        return $size === null ? null : (int) $size;
     }
 
     public function modificationTime(string $path, Client|null $client = null): \DateTime|null
